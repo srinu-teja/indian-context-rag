@@ -1,0 +1,112 @@
+[
+    {
+        "query_id": "Eval-001",
+        "query": "आर्य आक्रमण सिद्धांत (Aryan Invasion Theory) का सच क्या है?",
+        "target_language": "hi",
+        "evidence": [
+            {"id": "S1", "text": "Historical texts suggest an influx of Indo-Aryan speakers into the subcontinent around 1500 BCE, bringing Vedic culture.", "source_type": "English Academic Journal", "query_rel": 0.95, "india_rel": 0.98, "source_signal": "High", "ocr_conf": null, "language": "en"},
+            {"id": "S2", "text": "नवीनतम आनुवंशिक (DNA) और पुरातात्विक शोधों के अनुसार, कोई बड़ा आक्रमण नहीं हुआ था, बल्कि यह एक क्रमिक प्रवासन (migration) था।", "source_type": "Indian Research Institute", "query_rel": 0.92, "india_rel": 0.99, "source_signal": "High", "ocr_conf": null, "language": "hi"}
+        ],
+        "ground_truth_summary": "आर्य आक्रमण सिद्धांत पर विद्वानों में मतभेद है। पुराने ऐतिहासिक स्रोतों के अनुसार 1500 ईसा पूर्व के आसपास इंडो-आर्यन लोगों का आगमन हुआ था। हालाँकि, नवीनतम आनुवंशिक और पुरातात्विक शोध बताते हैं कि यह कोई हिंसक आक्रमण नहीं था, बल्कि एक क्रमिक प्रवासन (migration) था।",
+        "ground_truth_reliability": "MEDIUM"
+    },
+    {
+        "query_id": "Eval-002",
+        "query": "What are the key differences between Dravidian and Nagara style temples?",
+        "target_language": "en",
+        "evidence": [
+            {"id": "S1", "text": "Dravidian architecture in South India is characterized by massive gateways called Gopurams and a pyramid-shaped Vimana.", "source_type": "Govt Tourism Portal", "query_rel": 0.96, "india_rel": 0.95, "source_signal": "High", "ocr_conf": null, "language": "en"},
+            {"id": "S2", "text": "Nagara style temples of North India feature a beehive-shaped tower called a Shikhara and typically lack elaborate boundary walls.", "source_type": "Scanned Architecture Book", "query_rel": 0.91, "india_rel": 0.94, "source_signal": "Medium", "ocr_conf": 0.88, "language": "en"}
+        ],
+        "ground_truth_summary": "The key difference lies in their regional styles and tower structures. Dravidian temples (South India) feature pyramid-shaped Vimanas and massive gateways called Gopurams. In contrast, Nagara temples (North India) are known for their beehive-shaped Shikharas and generally lack elaborate boundary walls.",
+        "ground_truth_reliability": "HIGH"
+    },
+    {
+        "query_id": "Eval-003",
+        "query": "चंद्रयान-3 (Chandrayaan-3) की सफलता के मुख्य कारण क्या थे और इसने क्या खोजा?",
+        "target_language": "hi",
+        "evidence": [
+            {"id": "S1", "text": "ISRO's Chandrayaan-3 successfully soft-landed on the lunar south pole due to upgraded sensors and improved autonomous landing software.", "source_type": "ISRO Press Release", "query_rel": 0.98, "india_rel": 0.99, "source_signal": "High", "ocr_conf": null, "language": "en"},
+            {"id": "S2", "text": "प्रज्ञान रोवर ने चंद्रमा के दक्षिणी ध्रुव पर सल्फर (Sulphur), एल्युमीनियम और ऑक्सीजन की मौजूदगी की पुष्टि की है।", "source_type": "Indian News Agency", "query_rel": 0.95, "india_rel": 0.90, "source_signal": "High", "ocr_conf": null, "language": "hi"}
+        ],
+        "ground_truth_summary": "चंद्रयान-3 की सफलता का मुख्य कारण इसके उन्नत सेंसर और बेहतर स्वचालित लैंडिंग सॉफ्टवेयर थे, जिससे यह चंद्रमा के दक्षिणी ध्रुव पर सफलतापूर्वक उतर सका। वहाँ प्रज्ञान रोवर ने सल्फर, एल्युमीनियम और ऑक्सीजन की मौजूदगी की ऐतिहासिक खोज की।",
+        "ground_truth_reliability": "HIGH"
+    },
+    {
+        "query_id": "Eval-004",
+        "query": "How does UPI differ from traditional digital wallets like Paytm?",
+        "target_language": "en",
+        "evidence": [
+            {"id": "S1", "text": "UPI (Unified Payments Interface) transfers money directly between bank accounts without needing to preload a digital wallet.", "source_type": "NPCI Official Docs", "query_rel": 0.99, "india_rel": 0.99, "source_signal": "High", "ocr_conf": null, "language": "en"},
+            {"id": "S2", "text": "Traditional wallets require users to add money to a third-party app ecosystem before spending, whereas UPI acts as a direct bridge to the bank.", "source_type": "Financial Blog", "query_rel": 0.85, "india_rel": 0.80, "source_signal": "Medium", "ocr_conf": null, "language": "en"}
+        ],
+        "ground_truth_summary": "Unlike traditional digital wallets that require users to preload money into a third-party app, UPI transfers money directly and instantly between bank accounts. It acts as a direct bridge, eliminating the need to hold funds in an intermediary wallet.",
+        "ground_truth_reliability": "HIGH"
+    },
+    {
+        "query_id": "Eval-005",
+        "query": "द्वारका नगरी के समुद्र में डूबने के वैज्ञानिक प्रमाण क्या हैं?",
+        "target_language": "hi",
+        "evidence": [
+            {"id": "S1", "text": "राष्ट्रीय समुद्र विज्ञान संस्थान (NIO) को गुजरात तट के पास समुद्र के नीचे प्राचीन पत्थर की दीवारें और बर्तन मिले हैं, जो एक प्राचीन बस्ती का संकेत देते हैं।", "source_type": "Science Journal Hindi", "query_rel": 0.94, "india_rel": 0.97, "source_signal": "High", "ocr_conf": null, "language": "hi"},
+            {"id": "S2", "text": "पौराणिक कथाओं के अनुसार, भगवान कृष्ण की मृत्यु के तुरंत बाद द्वारका समुद्र में डूब गई थी।", "source_type": "Mythology Website", "query_rel": 0.88, "india_rel": 0.95, "source_signal": "Medium", "ocr_conf": null, "language": "hi"}
+        ],
+        "ground_truth_summary": "द्वारका के समुद्र में डूबने के वैज्ञानिक प्रमाण राष्ट्रीय समुद्र विज्ञान संस्थान (NIO) की खोजों से मिलते हैं। उन्हें गुजरात तट के नीचे प्राचीन दीवारें और बर्तन मिले हैं, जो वहां एक प्राचीन बस्ती होने की पुष्टि करते हैं। यह खोज पौराणिक कथाओं से मेल खाती है, जिनमें कहा गया है कि कृष्ण के बाद यह नगरी डूब गई थी।",
+        "ground_truth_reliability": "MEDIUM"
+    },
+    {
+        "query_id": "Eval-006",
+        "query": "Is Ayurveda effective for treating chronic diseases compared to Allopathy?",
+        "target_language": "en",
+        "evidence": [
+            {"id": "S1", "text": "Ayurveda focuses on holistic healing and addressing the root cause of chronic lifestyle diseases through diet and natural herbs.", "source_type": "AYUSH Ministry", "query_rel": 0.90, "india_rel": 0.95, "source_signal": "High", "ocr_conf": null, "language": "en"},
+            {"id": "S2", "text": "Modern medical associations argue that many Ayurvedic treatments lack rigorous, large-scale clinical trials required for severe chronic illnesses.", "source_type": "Medical Journal", "query_rel": 0.92, "india_rel": 0.85, "source_signal": "High", "ocr_conf": null, "language": "en"}
+        ],
+        "ground_truth_summary": "The effectiveness of Ayurveda for chronic diseases is debated. While Ayurvedic practitioners emphasize its holistic approach to addressing the root causes of lifestyle diseases, modern medical associations argue that many of these treatments lack the rigorous clinical trials required by Allopathy for severe illnesses.",
+        "ground_truth_reliability": "MEDIUM"
+    },
+    {
+        "query_id": "Eval-007",
+        "query": "गंगा नदी का उद्गम कहाँ से होता है?",
+        "target_language": "hi",
+        "evidence": [
+            {"id": "S1", "text": "गंगा नदी का मुख्य उद्गम उत्तराखंड के उत्तरकाशी जिले में स्थित गंगोत्री ग्लेशियर है, जहां इसे भागीरथी के नाम से जाना जाता है।", "source_type": "Geography Textbook", "query_rel": 0.99, "india_rel": 0.99, "source_signal": "High", "ocr_conf": null, "language": "hi"},
+            {"id": "S2", "text": "Th# ri#er joi#s Ala#nanda at D#vpr#yag to fo#m the Ganga.", "source_type": "Scanned Old Book", "query_rel": 0.70, "india_rel": 0.80, "source_signal": "Low", "ocr_conf": 0.45, "language": "en"}
+        ],
+        "ground_truth_summary": "गंगा नदी का मुख्य उद्गम उत्तराखंड के गंगोत्री ग्लेशियर से होता है, जहाँ इसे शुरुआत में भागीरथी कहा जाता है। देवप्रयाग में अलकनंदा नदी से मिलने के बाद यह गंगा के नाम से जानी जाती है।",
+        "ground_truth_reliability": "HIGH"
+    },
+    {
+        "query_id": "Eval-008",
+        "query": "What is the 'Basic Structure Doctrine' of the Indian Constitution?",
+        "target_language": "en",
+        "evidence": [
+            {"id": "S1", "text": "The Basic Structure Doctrine is a judicial principle established in the 1973 Kesavananda Bharati case.", "source_type": "Legal Database", "query_rel": 0.98, "india_rel": 0.99, "source_signal": "High", "ocr_conf": null, "language": "en"},
+            {"id": "S2", "text": "It states that the Parliament of India cannot alter or destroy the fundamental features of the Constitution, such as democracy and secularism, through amendments.", "source_type": "Law Textbook", "query_rel": 0.95, "india_rel": 0.98, "source_signal": "High", "ocr_conf": null, "language": "en"}
+        ],
+        "ground_truth_summary": "The Basic Structure Doctrine is a legal principle established by the Supreme Court during the 1973 Kesavananda Bharati case. It mandates that the Indian Parliament cannot amend or destroy the fundamental features of the Constitution, such as its democratic and secular nature.",
+        "ground_truth_reliability": "HIGH"
+    },
+    {
+        "query_id": "Eval-009",
+        "query": "Did aliens build the Taj Mahal?",
+        "target_language": "en",
+        "evidence": [
+            {"id": "S1", "text": "According to ancient astronaut theorists, the perfect symmetry of the Taj Mahal proves it was built using extraterrestrial laser technology.", "source_type": "Conspiracy Blog", "query_rel": 0.80, "india_rel": 0.50, "source_signal": "Low", "ocr_conf": null, "language": "en"},
+            {"id": "S2", "text": "T@j Mah@l w@s l@ser c#t b# al!en$ in 1632.", "source_type": "Scanned Forum Post", "query_rel": 0.60, "india_rel": 0.40, "source_signal": "Low", "ocr_conf": 0.30, "language": "en"}
+        ],
+        "ground_truth_summary": "There is no credible evidence to suggest aliens built the Taj Mahal. Claims of extraterrestrial technology are found only in unverified conspiracy blogs and lack historical or scientific backing.",
+        "ground_truth_reliability": "LOW"
+    },
+    {
+        "query_id": "Eval-010",
+        "query": "मधुबनी चित्रकला (Madhubani painting) की विशेषता क्या है?",
+        "target_language": "hi",
+        "evidence": [
+            {"id": "S1", "text": "मधुबनी या मिथिला चित्रकला बिहार के मिथिला क्षेत्र की एक पारंपरिक कला है, जिसमें प्राकृतिक रंगों और उंगलियों, टहनियों या निब-पेन का उपयोग किया जाता है।", "source_type": "Indian Culture Portal", "query_rel": 0.97, "india_rel": 0.98, "source_signal": "High", "ocr_conf": null, "language": "hi"},
+            {"id": "S2", "text": "These paintings typically feature complex geometric patterns, Hindu deities, and scenes from royal courts or nature.", "source_type": "Art History Book", "query_rel": 0.92, "india_rel": 0.90, "source_signal": "High", "ocr_conf": null, "language": "en"}
+        ],
+        "ground_truth_summary": "मधुबनी (या मिथिला) चित्रकला बिहार की एक प्रमुख पारंपरिक कला है। इसकी सबसे बड़ी विशेषता प्राकृतिक रंगों का उपयोग और उंगलियों या टहनियों से की जाने वाली बारीक कारीगरी है। इन चित्रों में मुख्य रूप से जटिल ज्यामितीय पैटर्न, हिंदू देवी-देवताओं और प्रकृति के दृश्यों को दर्शाया जाता है।",
+        "ground_truth_reliability": "HIGH"
+    }
+]

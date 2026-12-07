@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>BTP Presentation - Task 5</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <!-- Reveal.js CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/reset.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/reveal.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/theme/simple.min.css" id="theme">
+    <style>
+        .reveal h1, .reveal h2, .reveal h3 { text-transform: none; color: #2c3e50; }
+        .reveal ul { font-size: 0.85em; line-height: 1.4; }
+        .reveal li { margin-bottom: 15px; }
+        .highlight { color: #e74c3c; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="reveal">
+        <div class="slides">
+            
+            <!-- Slide 1 -->
+            <section>
+                <h3>Indian-Context-Aware Multilingual & Multimodal Web Retrieval</h3>
+                <hr>
+                <h4>Task 5: Agentic Multi-Document Summarization & Reliability Assessment</h4>
+                <br>
+                <p><small><b>Team Members:</b></small></p>
+                <p><small>Meda Srinivas Teja (230041022) - <i>Reliability Assessment</i><br>
+                Akshay (230041039) - <i>Evidence Selection & Summarization</i></small></p>
+                <aside class="notes">
+                    Good morning respected professors and panel members. Today, Akshay and I will be presenting the final phase of our B.Tech project.
+                </aside>
+            </section>
+
+            <!-- Slide 2 -->
+            <section>
+                <h2>The Problem Statement</h2>
+                <ul>
+                    <li>Standard search engines struggle with <b>Indian-context queries</b> (e.g., local history, cultural artifacts).</li>
+                    <li>High risk of <span class="highlight">hallucinations</span> and misinformation when summarizing multiple conflicting sources.</li>
+                    <li>Degraded multimodal evidence (like poorly scanned Hindi texts) often breaks traditional NLP pipelines.</li>
+                </ul>
+                <aside class="notes">
+                    Standard LLMs often hallucinate when faced with conflicting information. Our goal was to build a system that not only summarizes the data, but critically assesses whether the data is actually reliable.
+                </aside>
+            </section>
+
+            <!-- Slide 3 -->
+            <section>
+                <h2>Project Pipeline Overview</h2>
+                <p>Where does Task 5 fit?</p>
+                <ul>
+                    <li><b>Tasks 1-4:</b> Crawling, OCR, Multilingual Embeddings, and Evidence Ranking.</li>
+                    <li><span class="highlight">Task 5 (Our Focus):</span> Takes the top-ranked passages, selects the most diverse evidence, summarizes it in Hindi/English, and assigns a strict Reliability Rating.</li>
+                </ul>
+                <aside class="notes">
+                    While the earlier tasks handle the retrieval and ranking, Task 5 acts as the final 'brain' of the system—synthesizing the evidence and grading its credibility.
+                </aside>
+            </section>
+
+            <!-- Slide 4 -->
+            <section>
+                <h2>Core Objectives of Task 5</h2>
+                <ul>
+                    <li><b>Evidence Deduplication:</b> Filter redundant information while maintaining source diversity.</li>
+                    <li><b>Agentic Summarization:</b> Generate concise, citation-backed answers in the user's target language (English/Hindi).</li>
+                    <li><b>Reliability Classification:</b> Grade the final answer as HIGH, MEDIUM, or LOW reliability.</li>
+                    <li><b>Latency Optimization:</b> Run summarization and reliability checks in parallel.</li>
+                </ul>
+            </section>
+
+            <!-- Slide 5 -->
+            <section>
+                <h2>The Agentic AI Architecture</h2>
+                <ul>
+                    <li>Built using <b>Google Gemini 3.0</b> via the Generative AI SDK.</li>
+                    <li>Utilizes a <span class="highlight">Multi-Agent System</span>.</li>
+                    <li>Instead of one massive prompt, specialized AI personas handle distinct, independent tasks to reduce cognitive overload and prevent errors.</li>
+                </ul>
+                <aside class="notes">
+                    To achieve high accuracy, we designed a multi-agent architecture where different AI personas handle OCR checking, contradiction detection, and drafting.
+                </aside>
+            </section>
+
+            <!-- Slide 6 -->
+            <section>
+                <h2>Agent 1: The Drafting Agent</h2>
+                <ul>
+                    <li><b>Role:</b> Reads all selected evidence and drafts a concise summary.</li>
+                    <li><b>Language Output:</b> Natively supports Devanagari (Hindi) and English.</li>
+                    <li><b>Anti-Hallucination Protocol:</b> Strictly prompted to <i>only</i> use provided facts and inject inline citations (e.g., [S1], [S2]).</li>
+                </ul>
+                <aside class="notes">
+                    Akshay integrated the Drafting Agent. We specifically engineered the prompt to enforce strict anti-hallucination rules, ensuring the AI never invents facts outside the retrieved evidence.
+                </aside>
+            </section>
+
+            <!-- Slide 7 -->
+            <section>
+                <h2>Agent 2: Semantic Contradiction</h2>
+                <ul>
+                    <li><b>Role:</b> Reads all passages in parallel to detect debates, divergences, or factual conflicts (Natural Language Inference).</li>
+                    <li><b>Example:</b> Source A says the Aryan Invasion was violent; Source B says it was a gradual migration.</li>
+                    <li><b>Output:</b> Returns a JSON flag and a reasoning sentence to penalize the reliability score if conflicts exist.</li>
+                </ul>
+            </section>
+
+            <!-- Slide 8 -->
+            <section>
+                <h2>Agent 3: OCR Evaluator</h2>
+                <ul>
+                    <li><b>Role:</b> Evaluates heavily degraded text from previous tasks.</li>
+                    <li><b>Action:</b> Autonomously determines if the text is completely unreadable (DISCARD) or partially salvageable (KEEP_PARTIAL).</li>
+                    <li><b>Impact:</b> Prevents garbage text from ruining the summary while saving valuable historical scans.</li>
+                </ul>
+                <aside class="notes">
+                    Because our pipeline deals with old scanned Indian documents, I built an OCR agent that autonomously decides if degraded text is still usable for the summary.
+                </aside>
+            </section>
+
+            <!-- Slide 9 -->
+            <section>
+                <h2>Module A: Evidence Selection</h2>
+                <p><i>Developed by Akshay</i></p>
+                <ul>
+                    <li>Eliminates redundant passages using token intersection similarity.</li>
+                    <li>Calculates a <b>Composite Priority Score</b>:
+                        <ul>
+                            <li>0.40 * Query Relevance</li>
+                            <li>0.25 * India Context Relevance</li>
+                            <li>0.25 * Source Authority Signal</li>
+                            <li>0.10 * OCR Score</li>
+                        </ul>
+                    </li>
+                </ul>
+                <aside class="notes">
+                    Akshay developed the Evidence Selector. It ensures the LLM isn't fed 5 identical articles, maximizing information diversity while respecting token limits.
+                </aside>
+            </section>
+
+            <!-- Slide 10 -->
+            <section>
+                <h2>Module B: Interpretable Reliability</h2>
+                <p><i>Developed by Meda Srinivas Teja</i></p>
+                <ul>
+                    <li>Consolidates scores into a final <span class="highlight">HIGH, MEDIUM, or LOW</span> rating.</li>
+                    <li><b>Factors analyzed:</b>
+                        <ol>
+                            <li>Independent Source Agreement (Semantic NLI)</li>
+                            <li>Authority of the publishers</li>
+                            <li>India-context responsiveness</li>
+                            <li>Underlying OCR quality</li>
+                        </ol>
+                    </li>
+                </ul>
+                <aside class="notes">
+                    I designed the Reliability Assessor. It doesn't just output a blind score; it provides a 'Diagnostic Report' explaining exactly *why* an answer is deemed low or high reliability.
+                </aside>
+            </section>
+
+            <!-- Slide 11 -->
+            <section>
+                <h2>Parallel Integration Pipeline</h2>
+                <ul>
+                    <li>Executing LLM calls sequentially creates massive bottlenecks.</li>
+                    <li>Utilized Python's <code>concurrent.futures.ThreadPoolExecutor</code>.</li>
+                    <li><b>Thread 1:</b> Akshay's Summarizer generates the draft.</li>
+                    <li><b>Thread 2:</b> Meda's Assessor calculates reliability.</li>
+                    <li><b>Result:</b> Total execution latency is cut in half.</li>
+                </ul>
+            </section>
+
+            <!-- Slide 12 -->
+            <section>
+                <h2>The Evaluation Dataset</h2>
+                <ul>
+                    <li>Created a custom 10-query ground-truth dataset mimicking Task 4 outputs.</li>
+                    <li><b>Challenging Scenarios Included:</b>
+                        <ul>
+                            <li>Factual debates (Ayurveda vs. Allopathy)</li>
+                            <li>Conspiracy theories (Did aliens build the Taj Mahal?)</li>
+                            <li>Core knowledge (Chandrayaan-3, UPI vs Paytm)</li>
+                        </ul>
+                    </li>
+                </ul>
+            </section>
+
+            <!-- Slide 13 -->
+            <section>
+                <h2>Metric 1: Reliability Accuracy</h2>
+                <ul>
+                    <li>Compared the pipeline's predicted reliability (HIGH/MEDIUM/LOW) against human-annotated ground truth.</li>
+                    <li>Verifies that the Semantic Contradiction Agent correctly downgrades controversial topics to MEDIUM/LOW.</li>
+                </ul>
+            </section>
+
+            <!-- Slide 14 -->
+            <section>
+                <h2>Metric 2: ROUGE-L</h2>
+                <ul>
+                    <li>Standard Text Summarization Metric.</li>
+                    <li>Used the <code>rouge-score</code> library with stemming enabled.</li>
+                    <li><b>ROUGE-L F1 Measure:</b> Calculates the longest common subsequence between the AI's draft and the human ground-truth summary.</li>
+                    <li>Ensures the model isn't dropping critical keywords.</li>
+                </ul>
+            </section>
+
+            <!-- Slide 15 -->
+            <section>
+                <h2>Metric 3: LLM-as-a-Judge (G-Eval)</h2>
+                <ul>
+                    <li>Traditional metrics struggle with multilingual paraphrasing.</li>
+                    <li>Deployed a strict LLM Judge to grade summaries (1-5 scale) for:
+                        <ul>
+                            <li><b>Fluency:</b> Grammatical correctness (esp. in Hindi).</li>
+                            <li><b>Relevance:</b> Does it directly answer the user's prompt?</li>
+                            <li><b>Faithfulness:</b> Are all claims backed by sources (Zero Hallucination)?</li>
+                        </ul>
+                    </li>
+                </ul>
+            </section>
+
+            <!-- Slide 16 -->
+            <section>
+                <h2>Conclusion & Future Scope</h2>
+                <ul>
+                    <li><b>Achieved:</b> Successfully built a fast, parallelized, multi-agent pipeline that grounds summaries in evidence and provides interpretable reliability scores.</li>
+                    <li><b>Future Scope:</b>
+                        <ul>
+                            <li>Extending the pipeline to support more regional languages (Telugu, Tamil).</li>
+                            <li>Integrating audio-based evidence summaries (Speech-to-Text).</li>
+                        </ul>
+                    </li>
+                </ul>
+                <aside class="notes">
+                    To conclude, our agentic approach proves that we can automate complex reasoning and fact-checking, making web retrieval significantly safer and more accurate for Indian contexts. Thank you.
+                </aside>
+            </section>
+
+        </div>
+    </div>
+
+    <!-- Reveal.js Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/reveal.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/plugin/notes/notes.min.js"></script>
+    <script>
+        Reveal.initialize({
+            hash: true,
+            slideNumber: 'c/t',
+            plugins: [ RevealNotes ]
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>BTP Presentation - Agent Deep Dive</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <!-- Reveal.js CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/reset.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/reveal.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/theme/simple.min.css" id="theme">
+    <style>
+        .reveal h1, .reveal h2, .reveal h3 { text-transform: none; color: #2c3e50; }
+        .reveal h4 { color: #34495e; font-weight: bold; }
+        .reveal ul { font-size: 0.85em; line-height: 1.4; }
+        .reveal li { margin-bottom: 15px; }
+        .highlight { color: #e74c3c; font-weight: bold; }
+        .code-block { background: #f8f9fa; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 0.7em; }
+    </style>
+</head>
+<body>
+    <div class="reveal">
+        <div class="slides">
+            
+            <!-- Title -->
+            <section>
+                <h3>Multi-Agent Architecture</h3>
+                <hr>
+                <h4>Deep Dive into Task 5's Specialized AI Agents</h4>
+                <p><small>OCR Evaluator • Semantic Contradiction • Drafting</small></p>
+            </section>
+
+            <!-- ==============================
+                 AGENT 1: OCR EVALUATOR (3 Slides)
+                 ============================== -->
+            
+            <section>
+                <h4>Agent 1: OCR Evaluator</h4>
+                <h2>1. The Problem</h2>
+                <ul>
+                    <li><b>The Challenge:</b> Historical Indian documents often produce heavily degraded text during OCR extraction (Task 3).</li>
+                    <li><b>The Risk:</b> Feeding "garbage" text into a summarizer destroys the fluency and factual accuracy of the final output.</li>
+                    <li><b>The Solution:</b> A specialized agent acts as a gatekeeper, autonomously determining if the text is salvageable before it enters the pipeline.</li>
+                </ul>
+            </section>
+
+            <section>
+                <h4>Agent 1: OCR Evaluator</h4>
+                <h2>2. Agentic Workflow</h2>
+                <ul>
+                    <li>The pipeline intercepts any passage with an OCR confidence score below <b>0.70</b>.</li>
+                    <li>The agent is prompted to read the degraded text and answer a binary question:
+                        <div class="code-block">
+                            "Is the text completely unreadable/garbage, or can some partial meaning be understood?<br>
+                            Reply with exactly one word: 'DISCARD' or 'KEEP_PARTIAL'."
+                        </div>
+                    </li>
+                    <li>This mimics human intuition: reading through typos to extract core meaning.</li>
+                </ul>
+            </section>
+
+            <section>
+                <h4>Agent 1: OCR Evaluator</h4>
+                <h2>3. Pipeline Impact</h2>
+                <ul>
+                    <li><b>DISCARD:</b> The passage is instantly assigned a priority score of -1.0, ensuring the Evidence Selector completely ignores it.</li>
+                    <li><b>KEEP_PARTIAL:</b> The passage is permitted into the pipeline, but its underlying OCR Reliability Score is capped at 0.75.</li>
+                    <li><b>Result:</b> The system safely processes noisy historical data without compromising the final Summary Reliability.</li>
+                </ul>
+            </section>
+
+            <!-- ==============================
+                 AGENT 2: SEMANTIC CONTRADICTION (3 Slides)
+                 ============================== -->
+
+            <section>
+                <h4>Agent 2: Semantic Contradiction</h4>
+                <h2>1. The Problem</h2>
+                <ul>
+                    <li><b>The Challenge:</b> The web is full of differing opinions, especially regarding Indian history (e.g., Aryan Invasion Theory, Ayurveda).</li>
+                    <li><b>The Risk:</b> Traditional summarizers blindly merge conflicting facts together, creating a confused or hallucinated summary.</li>
+                    <li><b>The Solution:</b> Apply <i>Natural Language Inference (NLI)</i> via an independent agent to cross-check sources against each other.</li>
+                </ul>
+            </section>
+
+            <section>
+                <h4>Agent 2: Semantic Contradiction</h4>
+                <h2>2. Agentic Workflow</h2>
+                <ul>
+                    <li>The agent receives all selected passages concurrently.</li>
+                    <li>It is explicitly prompted to act as a detective:
+                        <div class="code-block">
+                            "Analyze these sources for narrative divergence, debates, or factual contradictions...<br>
+                            Output JSON: {has_conflict: true/false, reasoning: '...'}"
+                        </div>
+                    </li>
+                    <li>It detects if Source A contradicts Source B, rather than just summarizing them.</li>
+                </ul>
+            </section>
+
+            <section>
+                <h4>Agent 2: Semantic Contradiction</h4>
+                <h2>3. Pipeline Impact</h2>
+                <ul>
+                    <li>If <code>has_conflict</code> is TRUE, the Assessor instantly slashes the <b>Cross-Source Agreement Score</b> from 0.90 to 0.50.</li>
+                    <li>This mechanism guarantees that heavily debated topics mathematically cannot achieve a "HIGH" overall reliability rating.</li>
+                    <li><b>Result:</b> Users are warned with a "MEDIUM" or "LOW" rating and provided with the agent's exact reasoning for the conflict.</li>
+                </ul>
+            </section>
+
+            <!-- ==============================
+                 AGENT 3: DRAFTING AGENT (3 Slides)
+                 ============================== -->
+
+            <section>
+                <h4>Agent 3: Drafting Agent</h4>
+                <h2>1. The Problem</h2>
+                <ul>
+                    <li><b>The Challenge:</b> Transforming raw, multi-source evidence into a cohesive, user-friendly answer.</li>
+                    <li><b>The Risk:</b> Unrestricted LLMs frequently suffer from "hallucinations"—inventing facts that weren't in the provided text to make the answer sound better.</li>
+                    <li><b>The Solution:</b> A strictly bounded, multilingual drafting agent focused entirely on evidence synthesis.</li>
+                </ul>
+            </section>
+
+            <section>
+                <h4>Agent 3: Drafting Agent</h4>
+                <h2>2. Agentic Workflow</h2>
+                <ul>
+                    <li>The agent is bound by strict constraints injected directly into the system prompt:
+                        <div class="code-block">
+                            1. Base your answer STRICTLY on the provided sources.<br>
+                            2. Insert inline citations exactly like [S1] or [S2].<br>
+                            3. CRITICAL: Be very careful not to hallucinate.
+                        </div>
+                    </li>
+                    <li>It dynamically translates the synthesized answer into the target language (e.g., Devanagari script for Hindi).</li>
+                </ul>
+            </section>
+
+            <section>
+                <h4>Agent 3: Drafting Agent</h4>
+                <h2>3. Pipeline Impact</h2>
+                <ul>
+                    <li>The final text generated by this agent is passed to a Regex parser which automatically extracts the <code>[S1]</code> citations.</li>
+                    <li>The pipeline maps these citations back to the original source IDs.</li>
+                    <li><b>Result:</b> The user receives a highly fluent, multilingual summary where every single sentence can be traced back to its specific evidence passage.</li>
+                </ul>
+            </section>
+
+        </div>
+    </div>
+
+    <!-- Reveal.js Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/reveal.min.js"></script>
+    <script>
+        Reveal.initialize({
+            hash: true,
+            slideNumber: 'c/t'
+        });
+    </script>
+</body>
+</html>

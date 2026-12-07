@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task 5 Architecture Flowchart</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #2c3e50;
+        }
+        .mermaid-container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            max-width: 1200px;
+            width: 100%;
+            overflow-x: auto;
+            text-align: center;
+        }
+        .legend {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+        }
+        .box {
+            width: 20px;
+            height: 20px;
+            border: 2px solid #333;
+        }
+        .box-agent { background-color: #f9d0c4; }
+        .box-process { background-color: #d4e6f1; }
+        .box-parallel { background-color: #e8daef; border-width: 3px; }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h2>Task 5: Parallel Multi-Agent Architecture</h2>
+        <p>B.Tech Project Flowchart for Presentation</p>
+    </div>
+
+    <div class="mermaid-container">
+        <div class="mermaid">
+            graph TD
+                %% Core Data In
+                A([Ranked Evidence from Task 4]) --> B
+
+                %% Selection & Pre-processing
+                subgraph Pre_Processing [Data Preparation]
+                    B[Evidence Selector<br><i>Deduplication & Token Filtering</i>] --> C{OCR Confidence < 0.70?}
+                    
+                    C -- Yes --> D[OCR Evaluator Agent]
+                    D -- "DISCARD" --> E([Drop Passage])
+                    D -- "KEEP_PARTIAL" --> F[Passage Approved]
+                    C -- No --> F
+                end
+
+                %% The Parallel Fork
+                F --> G{{Parallel Execution ThreadPool}}
+                
+                %% Branch 1 (Akshay)
+                subgraph Summarization_Branch [Thread 1: Summarization]
+                    G -->|Thread 1| H[Multi-Document Summarizer]
+                    H --> I[Drafting Agent<br><i>Anti-Hallucination Prompt</i>]
+                    I --> J[Regex Extract Citations]
+                    J --> K[Final Translated Summary<br>with Inline Citations]
+                end
+                
+                %% Branch 2 (Meda)
+                subgraph Reliability_Branch [Thread 2: Reliability Assessment]
+                    G -->|Thread 2| L[Reliability Assessor]
+                    L --> M[Semantic Contradiction Agent<br><i>Detects Debates/Conflicts</i>]
+                    M --> N[Mathematical Scoring<br><i>Query + India + Source + OCR</i>]
+                    N --> O[Final Reliability Rating<br>HIGH / MEDIUM / LOW]
+                end
+                
+                %% Merge Out
+                K --> P(((Final Consolidated<br>JSON Output)))
+                O --> P
+
+                %% Styling
+                classDef agent fill:#f9d0c4,stroke:#333,stroke-width:2px;
+                classDef process fill:#d4e6f1,stroke:#333,stroke-width:2px;
+                classDef parallel fill:#e8daef,stroke:#333,stroke-width:3px;
+                classDef default fill:#fff,stroke:#333,stroke-width:1.5px;
+                
+                class D,I,M agent;
+                class B,H,J,L,N process;
+                class G parallel;
+        </div>
+    </div>
+
+    <div class="legend">
+        <div class="legend-item"><div class="box box-agent"></div> Specialized LLM Agent</div>
+        <div class="legend-item"><div class="box box-process"></div> Python Processing Module</div>
+        <div class="legend-item"><div class="box box-parallel"></div> Concurrency Fork</div>
+    </div>
+
+    <!-- Load Mermaid.js -->
+    <script type="module">
+        import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+        mermaid.initialize({ 
+            startOnLoad: true, 
+            theme: 'base',
+            themeVariables: {
+                primaryColor: '#ffffff',
+                lineColor: '#333333',
+                fontFamily: 'Segoe UI'
+            }
+        });
+    </script>
+</body>
+</html>
