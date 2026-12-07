@@ -1,0 +1,13 @@
+# Core pipeline runs with Python 3.10+ standard library (zero mandatory external deps).
+# Install optional packages below to enable live neural embeddings, OCR engines, and Gemini LLM synthesis:
+
+# Task 3 (Optional English & Devanagari OCR backends)
+# pytesseract>=0.3.10
+# easyocr>=1.7.1
+# Pillow>=10.0.0
+
+# Task 4 (Optional Transformer Multilingual Sentence Embeddings: LaBSE / mMPNet)
+# sentence-transformers>=2.7.0
+
+# Task 5 (Optional Live Gemini LLM Synthesis & Semantic Contradiction Agents)
+# google-generativeai>=0.8.0

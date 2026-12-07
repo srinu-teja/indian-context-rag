@@ -94,11 +94,21 @@ class EvidenceSelector:
         if not filtered:
             filtered = list(candidates)
 
-        # 2. Sort by composite priority score
+        # 2. Sort by composite priority score (respecting OCR agent DISCARD rejections)
         scored_candidates = [
             (p, self.compute_composite_priority(p)) for p in filtered
         ]
+        non_rejected = [(p, s) for p, s in scored_candidates if s >= 0.0]
+        if non_rejected:
+            scored_candidates = non_rejected
         scored_candidates.sort(key=lambda x: x[1], reverse=True)
+
+        # If strong/moderate authority evidence exists, suppress low-credibility blogs/spam
+        has_credible_pool = sum(
+            1
+            for p, _ in scored_candidates
+            if p.parsed_source_signal() in (SourceSignal.HIGH, SourceSignal.MEDIUM)
+        ) >= 2
 
         selected: List[EvidencePassage] = []
         source_counts: dict = {}
@@ -107,6 +117,9 @@ class EvidenceSelector:
         for passage, score in scored_candidates:
             if len(selected) >= self.max_passages:
                 break
+
+            if has_credible_pool and passage.parsed_source_signal() == SourceSignal.LOW:
+                continue
 
             # Check source type dominance limit
             current_count = source_counts.get(passage.source_type, 0)

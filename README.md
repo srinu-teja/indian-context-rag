@@ -1,51 +1,100 @@
-# Task 5: Multi-Document Summarization, Reliability Assessment & Integration
-**B.Tech Project (BTP)**: Indian-Context-Aware Multilingual & Multimodal Web Retrieval & Summarization
+# Indian-Context Multilingual & Multimodal Retrieval & Summarization
 
-## Team Members
-- **Meda Srinivas Teja** (Roll No: `230041022`)
-- **Akshay** (Roll No: `230041039`)
+An end-to-end **Indian-context-aware multilingual and multimodal retrieval, OCR, ranking, multi-document summarization, and interpretable reliability assessment** system (B.Tech Project, IIT Indore).
 
----
-
-## 40% Milestone Overview
-
-This repository contains the first-phase deliverable (~40% milestone) for Task 5, fulfilling the guidelines specified in the project specification:
-1. **Initial 1-Page Submission Document**: `task5_submission_writeup.md` (fully addresses the 7 required points on Page 7).
-2. **Interface Schemas (`task5/schemas.py`)**: Defines standard data contracts connecting Tasks 1–4 to Task 5 (`EvidencePassage`, `ReliabilityReport`, `SummaryResult`).
-3. **Evidence Selection & De-duplication (`task5/evidence_selector.py`)**: Filters redundant text and prevents a single source (such as low-credibility blogs) from dominating.
-4. **Source-Grounded Summarizer (`task5/summarizer.py`)**: Multi-document summarization supporting Hindi/Devanagari and English with inline citations (`[S1]`, `[S2]`).
-5. **Interpretable Reliability Engine (`task5/reliability_assessor.py`)**: Computes `HIGH`/`MEDIUM`/`LOW` reliability ratings accompanied by natural-language diagnostic explanations ("Why: ...").
-6. **Unified Callable Pipeline (`task5/pipeline.py`)**: Implements `summarize_with_reliability(query, ranked_evidence)`.
-7. **Verification & Benchmark Suite (`tests/`, `demo.py`)**: Reproduces the exact Rama query benchmark ($S1$–$S5$) from Page 6 and formatted output from Page 7.
+Supports queries in **Hindi (Devanagari)**, **Roman Hindi (Hinglish)**, and **English**, collecting webpages, PDFs, scanned manuscripts, and photographs with metadata provenance, processing English & Devanagari OCR with confidence scoring, ranking primary/scholarly Indian evidence with decoupled source reliability, and synthesizing cited answers paired with transparent `HIGH / MEDIUM / LOW` reliability justifications.
 
 ---
 
-## Work Breakdown
+## End-to-End Architecture (Tasks 1–5)
 
-| Member | Focus Area | Code / Module |
-|---|---|---|
-| **Meda Srinivas Teja** (230041022) | **Interpretable Reliability Assessment & System Integration** | `reliability_assessor.py`, `pipeline.py`, factor weighting, contradiction detection, system tests |
-| **Akshay** (230041039) | **Multi-Document Summarization & Evidence Diversity** | `evidence_selector.py`, `summarizer.py`, citation attribution, Devanagari text synthesis |
-
----
-
-## Quickstart & Execution
-
-### 1. Run the Interactive Demo
-```bash
-python demo.py
+```text
+User Query (Hindi Devanagari / Roman Hindi / English)
+        │
+        ▼
+[Task 1: task1/] Multilingual Query Understanding
+        • Script detection (Devanagari / Roman Hindi / English / Mixed)
+        • Unicode NFC & Roman-Hindi spelling normalization
+        • Cross-lingual query expansion (Devanagari ↔ English ↔ Indic scholarly terms)
+        │
+        ▼
+[Task 2: task2/] Dynamic Web & Multimodal Collection with Provenance
+        • Heterogeneous collection: webpages, digital PDFs, scanned books, temple/inscription images
+        • Domain authority & source-tier provenance tagging (gov.in, rbi.org.in, asi.nic.in, ac.in, archive.org, blogs)
+        • Optional live Hindi & English Wikipedia REST retrieval (--live-web)
+        │
+        ▼
+[Task 3: task3/] Multimodal Text Preparation & English/Devanagari OCR
+        • Automatic scan detection (digital text vs scanned PDF/image)
+        • Direct HTML/text parsing + pluggable English & Devanagari OCR (Tesseract / EasyOCR / calibrated fallback)
+        • Unicode NFC cleanup, OCR confidence calibration & shingle-based near-duplicate removal
+        • Corpus-level CER & WER evaluation harness (task3/metrics.py)
+        │
+        ▼
+[Task 4: task4/] Indian-Context Evidence Ranking
+        • Multilingual sentence embeddings (LaBSE / mMPNet or cross-lingual semantic fallback)
+        • Indic script, cultural, and primary-text cues
+        • Strictly DECOUPLES contextual relevance (query_rel, india_rel) from source reliability (source_signal)
+        • IR evaluation metrics: Precision@K, Recall@K, and nDCG@K (task4/metrics.py)
+        │
+        ▼
+[Task 5: task5/] Open-MDS Multi-Document Summarization & Interpretable Reliability
+        • Diversity-constrained evidence selection + Autonomous OCR Uncertainty Routing
+        • Parallel synthesis & reliability evaluation (Open-MDS grounded synthesis + Semantic Contradiction Agent)
+        • Cited Hindi/English answer + HIGH / MEDIUM / LOW rating with diagnostic "Why:" breakdown
 ```
 
-### 2. Run the Automated Tests
-```bash
-python -m unittest discover tests
-```
+---
+
+## Repository Structure
+
+| Path | Task / Component | Description |
+| --- | --- | --- |
+| `task1/` | **Task 1 — Query Processing** | `query_processor.py`, `schemas.py` — Script detection, spelling normalization, cross-lingual expansion. |
+| `task2/` | **Task 2 — Multimodal Retrieval** | `retriever.py`, `schemas.py` — Webpages, PDFs, scanned manuscripts & images with domain provenance. |
+| `task3/` | **Task 3 — OCR & Preparation** | `ocr_and_prep.py`, `metrics.py`, `schemas.py` — Scan detection, EN/Devanagari OCR, dedup, **CER/WER**. |
+| `task4/` | **Task 4 — Evidence Ranking** | `ranker.py`, `embedder.py`, `metrics.py` — Multilingual embeddings, Indic cues, **Precision@K / nDCG**. |
+| `task5/` | **Task 5 — Summarization & Reliability** | `pipeline.py`, `evidence_selector.py`, `summarizer.py`, `reliability_assessor.py`, `agentic_llm.py` — Grounded cited synthesis & interpretable `HIGH/MEDIUM/LOW` reliability. |
+| `pipeline_e2e.py` | **End-to-End Orchestrator & CLI** | Unified `IndianContextRAGPipeline` and `run_end_to_end(query)` connecting Tasks 1 → 5. |
+| `evaluate_full_pipeline.py` | **Full Benchmark Harness** | Evaluates Task 1 script accuracy, Task 3 CER/WER & dedup, Task 4 Precision@3/nDCG@3, and Task 5 calibration. |
+| `tests/` | **Automated Test Suite** | `test_full_pipeline.py` (Tasks 1–5 E2E) & `test_rama_example.py` (Task 5 benchmark). |
+| `Task5_BTP_Multilingual_Summarization.ipynb` | **Colab / Jupyter Notebook** | Interactive demonstration & evaluation notebook. |
 
 ---
 
-## Benchmark Example (Rama Query)
-The system reproduces the exact logic outlined on Pages 6 and 7 of the specification:
-- Inputs: $S1$ (English academic), $S2$ (Indian scholarly), $S3$ (Scanned Sanskrit book, OCR 0.93), $S4$ (Temple board, OCR 0.89), $S5$ (Anonymous blog - downweighted).
-- Output: Concise Devanagari multi-document summary with inline citations `[S2, S3]`, `[S1]`, `[S4]`.
-- Reliability: `HIGH`.
-- Reason: Multiple independent sources support the main points; strong India-context evidence; high OCR confidence; no unresolved contradictions.
+## Quickstart
+
+### 1. Run the Full End-to-End Pipeline (Tasks 1 → 5)
+```bash
+# Run built-in multilingual showcase (Roman Hindi, Devanagari Hindi, and English)
+python pipeline_e2e.py --demo
+
+# Run any custom query
+python pipeline_e2e.py --query "Ram kaise the, Ram ko kyu Bhagwan mante hain log?"
+
+# Combine multimodal corpus with live Hindi & English Wikipedia retrieval
+python pipeline_e2e.py --query "How does UPI work in India?" --live-web
+```
+
+### 2. Run Full Evaluation Metrics (CER/WER, Precision@K, nDCG, Reliability)
+```bash
+python evaluate_full_pipeline.py
+```
+
+### 3. Run All Unit & Integration Tests
+```bash
+python -m unittest discover tests -v
+```
+
+### 4. Optional: Enable Live Gemini LLM Agents, Transformer Embeddings & Local OCR
+```bash
+export GEMINI_API_KEY="your-api-key"
+pip install google-generativeai sentence-transformers pytesseract Pillow
+```
+*(Without external packages or API keys, the pipeline automatically runs its deterministic cross-lingual embedder, calibrated OCR fallback, and Open-MDS extractive synthesis so all demos, benchmarks, and tests are 100% reproducible offline.)*
+
+---
+
+## Team
+- **Meda Srinivas Teja** (`230041022`) — IIT Indore
+- **Akshay** (`230041039`) — IIT Indore
